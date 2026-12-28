@@ -1,0 +1,55 @@
+
+name: portal-horas-devops
+
+services:
+  api:
+    build: ./api
+    image: portal-horas-api:local
+    container_name: portal-horas-api
+    environment:
+      SERVICE_NAME: ${SERVICE_NAME:-portal-horas-api}
+      APP_ENV: ${APP_ENV:-dev}
+    expose:
+      - "5000"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:3
+
+  frontend:
+    build: ./frontend
+    image: portal-horas-frontend:local
+    container_name: portal-horas-frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - edge
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    restart: on-failure:3
+
+networks:
+  # Red interna: sin salida a Internet; solo comunica frontend y API
+  backend:
+    driver: bridge
+    internal: true
+  # Red que permite publicar el puerto 8080 del frontend en el equipo local
+  edge:
+    driver: bridge
