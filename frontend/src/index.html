@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de horas médicas | Red de centros ambulatorios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Portal de horas médicas</h1>
+    <p>Disponibilidad de horas en la red de centros de atención ambulatoria</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Estado del servicio</h2>
+      <p id="estado" class="estado estado-cargando">Consultando...</p>
+      <p id="detalle-estado" class="nota"></p>
+    </section>
+
+    <section class="card">
+      <h2>Especialidades</h2>
+      <ul id="especialidades"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Horarios disponibles (ficticios)</h2>
+      <table>
+        <thead>
+          <tr><th>Especialidad</th><th>Fecha</th><th>Hora</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="horarios"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Datos ficticios con fines académicos · Sin nombres, RUT ni datos clínicos</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
